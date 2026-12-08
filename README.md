@@ -4,7 +4,7 @@
 
 ## 🚀 Live Website
 Μπορείτε να δείτε την ιστοσελίδα live εδώ:  
-https://argiris-karalis.github.io/itops/
+https://argiris-karalis.github.io/itops.argiriskaralis/
 
 ## 🛠️ Τεχνολογίες που χρησιμοποιήθηκαν
 *   **HTML5** - Δομή περιεχομένου με προσβασιμότητα & SEO meta tags
