@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   1. RESET & VARIABLES
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-heading: "Zen Kurenaido", sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --letter-spacing-heading: -0.02em;
+
+  /* Palette */
+  --primary-color: #0f172a;        /* Deep Slate Navy */
+  --accent-color: #2563eb;         /* Vibrant Electric Blue */
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --card-bg-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.9) 100%);
+  --text-color: #1e293b;
+  --text-light: #475569;
+  --bg-card: rgba(219, 214, 214, 0.92);
+  --border-color: rgba(99, 102, 241, 0.2);
+  
+  --transition: all 0.3s ease;
+  --shadow-glow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) var(--primary-color);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.82) 100%),
+              url('../images/bg.png') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-color);
+  padding-bottom: 70px; 
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: var(--font-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+/* ==========================================================================
+   2. LAYOUT UTILITIES
+   ========================================================================== */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.text-center { 
+  text-align: center; 
+}
+
+.section-divider {
+  border: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  margin: 40px auto;
+  width: 80%;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.bg-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  margin: 30px 10px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: #cbd5e1;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+.section-title-dark {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.section-subtitle-dark {
+  color: var(--accent-color);
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   3. BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e1b4b;
+  border: 2px solid #6366f1;
+}
+
+.btn-secondary:hover {
+  background: #6366f1;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. HEADER & NAV
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo span { color: #38bdf8; }
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #e2e8f0;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover { color: #38bdf8; }
+
+.btn-nav {
+  background: var(--accent-gradient);
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Language Switcher */
+nav .lang-switcher,
+.nav-right-controls .lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+nav .lang-switcher a {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  cursor: pointer !important;
+}
+
+nav .lang-switcher .flag-icon {
+  width: 24px;
+  height: auto;
+  border-radius: 4px;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+nav .lang-switcher a:hover .flag-icon {
+  opacity: 0.8;
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero {
+  padding: 223px 0;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.7rem;
+  line-height: 1.25;
+  color: #ffffff;
+  max-width: 850px;
+  margin: 0 auto 20px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   6. ABOUT SECTION
+   ========================================================================== */
+#about .grid-2-col,
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-image-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.about-avatar {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-text {
+  background-color: #f1f3f5;
+  color: #1a1a1a;
+  padding: 2.5rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.about-text p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.about-stats {
+  display: flex;
+  width: 100%;
+}
+
+.stat-card {
+  width: 100%;
+  background-color: #2b2b70;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.stat-card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem 2.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-align: center;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.stat-card a:hover {
+  background-color: #353588;
+}
+
+/* ==========================================================================
+   7. SERVICES & COUNTERS
+   ========================================================================== */
+.grid-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 14px;
+  border-top: 4px solid #2563eb;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-glow);
+  border-top-color: #7c3aed;
+}
+
+.card-icon {
+  font-size: 1.3rem;
+  font-weight: 800;
+  width: 45px;
+  height: 45px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+/* Counter Cards */
+.counter-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0 10px 60px 10px;
+}
+
+.counter-card {
+  background: #ffffff;
+  border-top: 4px solid #2563eb;
+  padding: 30px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.counter-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+.counter-number, .symbol {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.counter-title {
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. GALLERY / PORTFOLIO (FIXED FLEXBOX LAYOUT)
+   ========================================================================== */
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 200px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  background: #1e293b;
+  
+  /* Flexbox sizing: Κεντράρει αυτόματα 1, 2 ή 3 στοιχεία */
+  flex: 1 1 300px; 
+  max-width: 360px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay h3 {
+  transform: translateY(0);
+}
+
+.gallery-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2563eb;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  transform: translateY(10px);
+}
+
+.gallery-item:hover .gallery-btn {
+  transform: translateY(0);
+}
+
+.gallery-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px) !important;
+}
+
+/* LIGHTBOX MODAL */
+.lightbox-modal {
+  display: none; 
+  position: fixed; 
+  z-index: 2000; 
+  padding-top: 50px; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto; 
+  background-color: rgba(0, 0, 0, 0.85); 
+  backdrop-filter: blur(5px);
+}
+
+.lightbox-content {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: zoomIn 0.3s ease;
+}
+
+.lightbox-caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  text-align: center;
+  color: #fff;
+  padding: 15px 0;
+  font-size: 1.1rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lightbox-close:hover { color: #ccc; }
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   9. PROCESS & PRICING
+   ========================================================================== */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+
+.step {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-gradient);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+.pricing-card {
+  background: #ffffff;
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pricing-card.featured {
+  border: 2px solid #2563eb;
+  position: relative;
+}
+
+.pricing-header { margin-bottom: 25px; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #e2e8f0;
+  color: #334155;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.badge-featured {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.pricing-header h3 {
+  font-size: 1.5rem;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.pricing-header p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.pricing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  flex-grow: 1;
+}
+
+.pricing-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  gap: 15px;
+}
+
+.pricing-list li:last-child { border-bottom: none; }
+
+.service-name {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-name small {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.service-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.service-price.custom-price {
+  font-size: 0.85rem;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.full-width {
+  width: 100%;
+  text-align: center;
+  display: block;
+}
+
+.pricing-disclaimer {
+  margin-top: 35px;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   10. FAQ SECTION
+   ========================================================================== */
+.faq-list {
+  max-width: 800px;
+  margin: 2.5rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.faq-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.faq-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 35px;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.faq-item[open] .faq-question::after {
+  content: '−';
+}
+
+.faq-answer {
+  padding-top: 1rem;
+  margin-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+/* ==========================================================================
+   11. CONTACT
+   ========================================================================== */
+.contact-methods {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 22px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.3);
+  width: 220px;
+  min-width: 220px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  word-break: break-all;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  background: #ffffff;
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.25);
+}
+
+.contact-card strong {
+  color: #2563eb;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-links a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+/* ==========================================================================
+   12. FOOTER & SCROLLBAR
+   ========================================================================== */
+/* --- FIXED FOOTER (SLIM VERSION) --- */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+  z-index: 2000;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 0;
+  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.3);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px; /* Μειώθηκε το κενό ανάμεσα στις γραμμές από 6px σε 2px */
+  text-align: center;
+}
+
+.footer-line p {
+  margin: 0;
+  font-size: 0.82rem; /* Ελαφρώς πιο μικρή γραμματοσειρά για να "αναπνέει" */
+}
+
+.line-1 p { color: #94a3b8; }
+.line-2 p { color: #cbd5e1; }
+
+.line-2 a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.line-2 a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.line-1 a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.line-1 a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--text-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 6px;
+  border: 3px solid var(--primary-color);
+}
+
+/* ==========================================================================
+   13. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1130px) {
+  body { padding-bottom: 120px; }
+  .hero-title { font-size: 2.2rem; }
+  
+  #about .grid-2-col, 
+  .grid-2-col, 
+  .grid-3-col, 
+  .process-steps { 
+    grid-template-columns: 1fr; 
+  }
+
+  .header .nav-container {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px;
+    z-index: 1001;
+  }
+
+  .hamburger {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: #ffffff;
+    position: relative;
+  }
+
+  .hamburger::before, 
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    left: 0;
+  }
+
+  .hamburger::before { top: -8px; }
+  .hamburger::after { top: 8px; }
+
+  .nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto !important;
+    width: 260px;
+    max-width: 85vw;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    padding: 10px 0;
+    display: none;
+    z-index: 1000;
+  }
+
+  .nav.active {
+    display: block !important;
+  }
+
+  .nav ul {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nav ul li {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .nav ul .lang-switcher {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* --- WIZARD CONTAINER STYLES --- */
+.wizard-section {
+  padding: 40px 20px;
+  background: transparent; /* Αφαιρεί το ανοιχτό γκρι background */
+  display: flex;
+  justify-content: center;
+}
+
+.wizard-container {
+  background: transparent; /* Αφαιρεί το λευκό φόντο */
+  border-radius: 0;
+  box-shadow: none; /* Αφαιρεί τη σκιά (shadow) */
+  padding: 0; /* Αφαιρεί τα εσωτερικά περιθώρια */
+  max-width: 600px;
+  width: 100%;
+}
+
+.wizard-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* --- WIZARD TEXT & DARK MODE ADJUSTMENTS --- */
+
+/* Τίτλος τμήματος (H2) */
+.wizard-container h2 {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+/* Υπότιτλος */
+.wizard-subtitle {
+  color: #d1d5db !important; /* Ανοιχτό καθαρό γκρι */
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* Ερώτηση κάθε βήματος (H3) */
+#question-text {
+  font-size: 1.2rem;
+  color: #ffffff !important; /* Καθαρό λευκό */
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Κουμπί "Πίσω" */
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+}
+
+/* Progress Bar Background για σκοτεινό φόντο */
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2); /* Ημι-διαφανές λευκό background */
+  border-radius: 3px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+/* --- FINAL STEP DARK MODE FIXES --- */
+
+/* Ετικέτα (label) πάνω από το textarea */
+.wizard-container label {
+  color: #ffffff !important;
+}
+
+/* Υπόδειξη διαθεσιμότητας στο κάτω μέρος */
+.wizard-container p.availability-note {
+  color: #d1d5db !important; /* Ανοιχτό γκρι */
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #7360f2; /* Custom Accent Color */
+  transition: width 0.3s ease;
+}
+
+/* Wizard Header & Dynamic Elements */
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#question-text {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #e0e0e0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Options Buttons & Controls */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 2px solid #eef0f4;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: #7360f2;
+  background: #f8f7ff;
+  transform: translateY(-1px);
+}
+
+.summary-box {
+  background: #f8f9fa;
+  border: 1px solid #eef0f4;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.summary-item {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+textarea#user-notes {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.viber-btn {
+  background: #7360f2; /* Viber Purple Color */
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.viber-btn:hover {
+  background: #5e4bd8;
+}
+
+/* ==========================================
+   BENTO GRID PRICING SECTION (FIXED CONTRAST)
+   ========================================== */
+
+.bento-toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.bento-toggle-container {
+  background-color: #0f172a; /* Σκούρο φόντο στο toggle */
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.bento-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 0.65rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.bento-toggle-btn:hover {
+  color: #f8fafc;
+}
+
+.bento-toggle-btn.active {
+  color: #ffffff;
+  background-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+
+/* Bento Grid Layout */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.bento-grid.bento-fade-out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Bento Cards - Σκούρο συμπαγές φόντο για υψηλή αντίθεση */
+.bento-card {
+  background-color: #1e293b; /* Σκούρο μπλε/γκρι φόντο */
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.bento-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff; /* Καθαρό λευκό για τον τίτλο */
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.bento-card-desc {
+  font-size: 0.9rem;
+  color: #cbd5e1; /* Φωτεινό γκρι για την περιγραφή */
+  line-height: 1.5;
+}
+
+.bento-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid #334155;
+}
+
+.bento-card-price {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #22c55e; /* Έντονο πράσινο */
+  background-color: rgba(34, 197, 94, 0.15);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+}
+
+.bento-card-price.custom-price {
+  color: #38bdf8; /* Έντονο μπλε για "Κατόπιν προσφοράς" */
+  background-color: rgba(56, 189, 248, 0.15);
+}
+
+.bento-card-action {
+  font-size: 0.85rem;
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.bento-card-action:hover {
+  color: #7dd3fc;
+  transform: translateX(3px);
+}
+
+/* Bento Action Button (Κάτω από τα κουτάκια) */
+.bento-action-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.bento-cta-btn {
+  display: inline-block;
+  background-color: #0284c7;
+  color: #ffffff;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+  text-align: center;
+}
+
+.bento-cta-btn:hover {
+  background-color: #0369a1;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.6);
+  transform: translateY(-2px);
+}

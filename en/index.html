@@ -1,72 +1,427 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Primary SEO -->
+    <title>IT Ops | IT Services & Technical Support | Argiris Karalis</title>
+    <meta name="description" content="IT services, technical support, networks, IT infrastructure, Digital & Web Solutions and consulting for individuals and businesses by Argiris Karalis.">
+    <meta name="keywords" content="IT services, IT support, technical support, computer support, networks, IT infrastructure, web design, web solutions, digital solutions, IT consulting, Athens, Argiris Karalis">
+    <meta name="author" content="Αργύρης Κάραλης">
+
+    <!-- Viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ITOps - Under Construction</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3rem 2rem;
-            border-radius: 16px;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
-        }
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #38bdf8;
-            margin-bottom: 1.5rem;
-        }
-        h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        h2 {
-            font-size: 1.5rem;
-            color: #94a3b8;
-            margin-bottom: 1.5rem;
-            font-weight: 400;
-        }
-        p {
-            color: #cbd5e1;
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-        .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-    </style>
+
+    <!-- Search Engine Instructions -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://argiris-karalis.github.io/itops/en/index.html">
+
+    <!-- Language / Alternate Versions -->
+    <link rel="alternate" hreflang="el" href="https://argiris-karalis.github.io/itops/el/index.html">
+    <link rel="alternate" hreflang="en" href="https://argiris-karalis.github.io/itops/en/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://argiris-karalis.github.io/itops/en/index.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="el_GR">
+    <meta property="og:title" content="IT Ops | IT Services & Technical Support">
+    <meta property="og:description" content="IT services, technical support, networks, IT infrastructure and Digital & Web Solutions for individuals and businesses.">
+    <meta property="og:url" content="https://argiris-karalis.github.io/itops/en/index.html">
+    <meta property="og:site_name" content="IT Ops | Argiris Karalis">
+    <meta property="og:image" content="https://argiris-karalis.github.io/itops/images/og-image.jpg">
+    <meta property="og:image:alt" content="IT Ops | Argiris Karalis">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IT Ops | IT Services & Technical Support">
+    <meta name="twitter:description" content="IT services, technical support, networks, IT infrastructure and Digital & Web Solutions.">
+    <meta name="twitter:image" content="https://argiris-karalis.github.io/itops/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="IT Ops | Argiris Karalis">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BJCree:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="icon">🛠️</div>
-        <div class="logo">ITOps</div>
-        <h1>Υπό Κατασκευή</h1>
-        <h2>Under Construction</h2>
-        <p>Ετοιμάζω το website. Θα είμαι σύντομα κοντά σας!</p>
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">IT Ops<span>.</span> | Argiris Karalis</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Άνοιγμα Μενού">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav" id="navMenu">
+        <ul>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#gallery" class="nav-link">Portfolio</a></li>
+          <li><a href="#process" class="nav-link">Procedure</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#pricing" class="nav-link">Price List</a></li>
+          <li><a href="#contact" class="nav-link btn-nav">Contact</a></li>
+
+          <div class="lang-switcher">
+              <a href="../el/index.html" title="Greek">
+                <img src="../images/el-flag.png" alt="Greek" class="flag-icon">
+              </a>
+          </div>          
+        </ul>
+      </nav>
     </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-title">Comprehensive IT & Technology solutions that transform your home or business.</h1>
+        <p class="hero-subtitle">IT & Digital Solutions Consultant for individuals and professionals. <br>20+ years of experience helping you achieve your goals</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Direct Contact</a>
+          <a href="#gallery" class="btn btn-secondary">Check Out My Work</a>
+        </div>
+      </div>
+    </section>
+    <hr class="section-divider">
+    
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+      <h1 class="hero-title text-center">About me</h1>
+      <br>
+      <div class="container grid-2-col about-grid">
+        
+        <!-- ΑΡΙΣΤΕΡΗ ΣΤΗΛΗ: Φωτογραφία -->
+        <div class="about-image-wrapper">
+          <img src="../images/profile.jpg" alt="Αργύρης Καραλής" class="about-avatar">
+        </div>
+
+        <!-- ΔΕΞΙΑ ΣΤΗΛΗ: Κείμενο (Πάνω) & CV (Κάτω) -->
+        <div class="about-content">
+          
+          <div class="about-text">
+                      <p>With more than 20 years of experience in the field of Information Technology, I help individuals and businesses modernize their infrastructure. 
+            My philosophy is based on clear communication, consistency, and customized solutions without unnecessary expenses.</p>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <a target="_blank" href="https://argiris-karalis.github.io/resume/">View my Full Resume / <br> My Online CV</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    
+    
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section bg-card">
+      <div class="container">
+        <h2 class="section-title-dark text-center">Services</h2>
+        <p class="section-subtitle-dark text-center">Specialized solutions tailored to your needs</p>
+
+        <div class="grid-3-col">
+          <div class="card">
+            <div class="card-icon">01</div>
+            <h3>Networks & IT Infrastructure</h3>
+            <p>Design, installation, and optimization of networks and systems for maximum security and speed.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">02</div>
+            <h3>Digital & Web Solutions</h3>
+            <p>We create modern websites with a focus on performance and your online visibility.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">03</div>
+            <h3>Consulting & Support</h3>
+            <p>Immediate technical support (24/7) and consulting services for all your technology needs.</p>
+          </div>
+        </div>
+      </div>
+      <br>
+      <!-- Banner Μετρητών (Counters Section) -->
+    <!-- 4 Ξεχωριστές Κάρτες Μετρητών -->
+        <div class="counter-cards-grid">
+          <div class="counter-card">
+            <div class="counter-number">
+              <span class="counter" data-target="20">0</span><span class="symbol">+</span>
+            </div>
+            <p class="counter-title">Years of Experience</p>
+          </div>
+
+          <div class="counter-card">
+            <div class="counter-number">
+              <span class="counter" data-target="150">0</span><span class="symbol">+</span>
+            </div>
+            <p class="counter-title">Completed Projects</p>
+          </div>
+
+          <div class="counter-card">
+            <div class="counter-number">
+              <span class="counter" data-target="100">0</span><span class="symbol">%</span>
+            </div>
+            <p class="counter-title">Satisfied Customers</p>
+          </div>
+
+          <div class="counter-card">
+            <div class="counter-number">
+              <span class="counter" data-target="24">0</span><span class="symbol">/7</span>
+            </div>
+            <p class="counter-title">Support</p>
+          </div>
+        </div>  
+    </section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section-title text-center">Portfolio</h2>
+    <p class="section-subtitle text-center">Examples of recent collaborations and projects</p>
+
+    <div class="gallery-grid">
+      
+      <div class="gallery-item">
+        <img src="../images/projects/darkeness_within.png" alt="Project Darkness Within Azeroth Adventures">
+        <div class="gallery-overlay">
+          <h3>Project Darkness Within Azeroth Adventures</h3>
+          <a href="../../H Darkness Within Azeroth Adventures/index.html" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="gallery-btn"
+            onclick="event.stopPropagation();"> <!-- Εμποδίζει το κλικ να ενεργοποιήσει την εικόνα -->
+            Visit Site
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- PROCESS SECTION -->
+    <section id="process" class="section bg-card">
+      <div class="container">
+        <h2 class="section-title-dark text-center">How I Work</h2>
+        <br>
+        <div class="process-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>Analysis & Diagnosis</h4>
+            <p>I listen to your needs and document the project's objectives.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>Design & Proposal</h4>
+            <p>I prepare the appropriate technical proposal and timeline.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>Implementation & Delivery</h4>
+            <p>I carry out the project with precision, a quality guarantee, and ongoing support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+<!-- FAQ SECTION -->
+<section id="faq" class="section">
+  <div class="container">
+    <h2 class="section-title text-center">FAQ</h2>
+
+    <div class="faq-list">
+      
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">1. Do you provide remote support?</summary>
+        <div class="faq-answer">
+          <p>Yes, for a wide range of technical issues and software-related matters, support can be provided immediately via remote access 
+            tools (e.g., AnyDesk), saving you time and travel costs.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">2. How is the cost calculated if a visit to my location is required?</summary>
+        <div class="faq-answer">
+          <p>The cost is determined based on the nature of the work, the estimated repair time, and the location/distance. Before the 
+            visit, you will be informed in advance of the minimum cost for the inspection and travel.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">3. What if the problem isn't resolved?</summary>
+        <div class="faq-answer">
+          <p>Transparency is one of my core principles. If, during the technical inspection, it is determined that the problem cannot 
+            be repaired or that repairing it is not cost-effective, you will be charged only the minimum diagnostic fee.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">4. Who is responsible for the cost of replacement parts or equipment?</summary>
+        <div class="faq-answer">
+          <p>The prices listed in the price list apply exclusively to technical labor. Any purchase of hardware (e.g., SSD, RAM, 
+            router, access point) is entirely at the customer’s expense, is made with your approval, and the purchase receipt/invoice is issued directly to you.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">5. How quickly can an appointment be scheduled?</summary>
+        <div class="faq-answer">
+          <p>For urgent matters, we strive to provide same-day service, taking into account the time the issue was reported. 
+            For routine visits or new projects, appointments are typically scheduled within 24–48 hours.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary class="faq-question">6. Do you handle maintenance after a project is delivered?</summary>
+        <div class="faq-answer">
+          <p>Of course. I offer flexible technical support and maintenance packages (for websites, backups, or corporate 
+            networks) to keep your systems secure and up to date.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING SECTION -->
+<section id="pricing" class="section bg-card">
+  <div class="container">
+    <h2 class="section-title-dark text-center">Sample Price List</h2>
+    <p class="section-subtitle-dark text-center">Transparent pricing tailored to your needs. No hidden fees.</p>
+
+    <!-- Bento Toggle Switch -->
+    <div class="bento-toggle-wrapper">
+      <div class="bento-toggle-container">
+        <button class="bento-toggle-btn active" id="btn-bento-home" onclick="switchBentoCategory('home')">Residential Services</button>
+        <button class="bento-toggle-btn" id="btn-bento-corp" onclick="switchBentoCategory('corp')">Corporate Services</button>
+      </div>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="bento-grid" id="bento-services-grid">
+      <!-- Τα κουτάκια παράγονται δυναμικά μέσω JS -->
+    </div>
+
+    <!-- Κουμπί Μετάβασης στον Wizard -->
+    <div class="bento-action-wrapper">
+      <div class="bento-toggle-container">
+        <a href="#wizard" class="bento-cta-btn" id="bento-action-btn">
+          Request Support
+        </a>
+      </div>
+    </div>    
+
+    <!-- Σημείωση / Disclaimer -->
+    <p class="pricing-disclaimer text-center">
+      * The final price for Format depends on the volume of data (backup).<br>
+      The prices listed above are approximate and may vary depending on the specific requirements of the project or the need to visit your location.
+    </p>
+
+  </div>
+</section>
+
+    <br id="wizard">
+    <section id="service-wizard" class="wizard-section">
+      <div class="wizard-container">
+        <h2>🎯 Find the Service You Need</h2>
+        <p class="wizard-subtitle">Answer 3 short questions to get in touch right away via Viber.</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div id="progress" class="progress-bar"></div>
+        </div>
+
+        <!-- Header με κουμπί Πίσω & Ερώτηση -->
+        <div class="wizard-header">
+          <button id="back-btn" class="back-btn hidden" onclick="prevStep()">← Back</button>
+          <h3 id="question-text">Loading...</h3>
+        </div>
+
+        <!-- Container Επιλογών / Dynamic Content -->
+        <div id="options-container" class="options-container"></div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+    
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section text-center">
+      <div class="container">
+        <h2 class="section-title">Do you have any ideas?</h2>
+        <p class="section-subtitle">I'm here to make it a reality.</p>
+
+        <div class="contact-methods">
+          <a href="tel:+306977746618" class="contact-card">
+            <strong>Call me</strong>
+            <span>+306977746618</span>
+          </a>
+          <a href="mailto:argiriskaralis@gmail.com" class="contact-card">
+            <strong>Send me an Email</strong>
+            <span>argiriskaralis@gmail.com</span>
+          </a>
+          <div class="contact-card">
+            <strong>Location</strong>
+            <span>Athens, Greece</span>
+          </div>
+          <div class="contact-card">
+            <strong>Business Card</strong>
+            <span>
+              <a href="https://drive.google.com/uc?export=download&id=1D9dQprdn1nwk27LDuaC5MXF-zI2dPnsT" download>
+                Download
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/karalis-argiris/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/argiris-karalis" target="_blank">GitHub</a>
+          <a href="viber://chat?number=%2B306977746618" target="_blank">Viber</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FIXED FOOTER WITH MULTIPLE LINES -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-line line-1">
+        <p>&copy; <span id="current-year"></span> Karalis Argiris. <a href="privacy.html">All rights reserved.</a></p>
+      </div>
+      <div class="footer-line line-2">
+        <p>Designed &amp; Developed by <a href="https://argiris-karalis.github.io/resume/" target="_blank" rel="noopener">Karalis Argiris</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="../script/script.js"></script>
+  <script src="../script/script3.js"></script>
+
+<!-- LIGHTBOX MODAL -->
+<div id="imageModal" class="lightbox-modal">
+  <span class="lightbox-close">&times;</span>
+  <img class="lightbox-content" id="modalImg" alt="Enlarged Project Image">
+  <div id="lightboxCaption" class="lightbox-caption"></div>
+</div>
+
 </body>
 </html>
