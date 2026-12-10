@@ -1,5 +1,5 @@
 // Αριθμός Viber (με κωδικό χώρας χωρίς +)
-const VIBER_PHONE_NUMBER = "306938690595"; 
+const VIBER_PHONE_NUMBER = "306977746618"; 
 
 const treeData = {
   start: {
